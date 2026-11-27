@@ -4,6 +4,13 @@
 
 > Administrar os ambientes de trabalho sem administrar o trabalho propriamente dito.
 
+## Documentação complementar
+
+- [Sincronização seletiva e organização das pastas](docs/sincronizacao-e-pastas.md): três modelos, Git externo, venv, ferramentas alternativas, filtros, modos de cópia e migração.
+- [Governança e agentes](docs/governanca-e-agentes.md): papéis, precedência de políticas, arquitetura, ciclo de controle e critérios do piloto.
+
+![Arquitetura operacional](docs/diagrams/01-arquitetura.svg)
+
 ## 1. Concepção
 
 Housekeeping é uma proposta de sistema de governança e automação operacional de ambientes digitais de trabalho, com apoio de agentes especializados. O objetivo é organizar, manter, proteger e auditar projetos distribuídos entre computadores, repositórios Git, serviços de armazenamento e ambientes de execução.
@@ -61,7 +68,7 @@ flowchart TD
 
 ## 5. Grupo de agentes (proposta)
 
-A divisão representa responsabilidades lógicas, não uma decisão de implementar nove agentes independentes desde o início.
+A divisão representa responsabilidades lógicas, não uma decisão de implementar agentes independentes desde o início.
 
 | Papel | Responsabilidade |
 |---|---|
@@ -78,6 +85,8 @@ A divisão representa responsabilidades lógicas, não uma decisão de implement
 
 O agente interpreta, inspeciona, propõe e supervisiona. A execução deve ser feita por ferramentas determinísticas, sob políticas explícitas e verificáveis.
 
+![Administração do condomínio](docs/diagrams/02-condominio-agentes.svg)
+
 ## 6. Políticas e automação
 
 As regras devem combinar quatro níveis: global, organizacional, tecnológico e específico do projeto. Restrições de segurança e confidencialidade não podem ser relaxadas por regras de níveis inferiores sem autorização explícita.
@@ -92,6 +101,8 @@ Separar:
 
 Preferir listas explícitas de inclusão para publicação, exclusões de segurança, simulação prévia, verificação de alterações e registros de execução. Nenhum filtro isolado garante ausência de credenciais ou informações confidenciais.
 
+![Governança em quatro níveis](docs/diagrams/03-politicas.svg)
+
 ### Fluxo operacional proposto
 
 1. Inventariar e classificar.
@@ -103,6 +114,8 @@ Preferir listas explícitas de inclusão para publicação, exclusões de segura
 7. Verificar o resultado e registrar evidências.
 
 Por padrão, não excluir arquivos no destino, não sobrescrever alterações conflitantes, não mover projetos, não executar limpezas destrutivas e não transferir dados entre organizações sem autorização. Sincronização bidirecional ou espelhamento exigem política específica, análise de conflitos e recuperação testada.
+
+![Ciclo operacional](docs/diagrams/06-ciclo-operacional.svg)
 
 ## 7. Workspace Registry
 
@@ -151,6 +164,16 @@ O inventário real, caminhos privados, credenciais, logs sensíveis e configura�
 | Python / PowerShell | Validação, orquestração e integração |
 
 Rclone é um candidato prioritário, não uma escolha definitiva. Pode operar entre diretórios locais ou diretamente com serviços de nuvem, sujeitos à autenticação e às políticas de acesso. Uma cópia direta e o cliente de sincronização do OneDrive não devem atuar sobre o mesmo destino sem coordenação.
+
+### Alternativas de organização física
+
+![Estruturas de pastas](docs/diagrams/05-estruturas-de-pastas.svg)
+
+O modelo preferencial para software é um workspace local, Git local e remoto autorizado, com publicação seletiva para uma biblioteca própria. A alternativa com Git externo à árvore de trabalho sincronizada fica reservada a casos documentais; projetos colaborativos podem manter SharePoint como fonte principal e scripts auxiliares separados.
+
+![Publicação seletiva](docs/diagrams/04-publicacao.svg)
+
+Consultar o [guia de sincronização e pastas](docs/sincronizacao-e-pastas.md) para a discussão completa e exemplos de configuração. Os comandos são ilustrativos, não rotinas autorizadas para execução.
 
 ## 9. Escopo e fronteiras
 
