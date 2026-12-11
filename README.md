@@ -6,6 +6,9 @@
 
 ## Documentação complementar
 
+- [Descoberta de workspaces e registro de atividades](docs/discovery-workspaces-atividades.md): arquitetura de coleta distribuída, cadastro, eventos e reconciliação.
+- [Plano de continuidade: Discovery, Registry e Activity Ledger](docs/plano-discovery-registry-activity.md): fases, critérios de aceite e decisões pendentes.
+
 - [Sincronização seletiva e organização das pastas](docs/sincronizacao-e-pastas.md): três modelos, Git externo, venv, ferramentas alternativas, filtros, modos de cópia e migração.
 - [Governança e agentes](docs/governanca-e-agentes.md): papéis, precedência de políticas, arquitetura, ciclo de controle e critérios do piloto.
 
